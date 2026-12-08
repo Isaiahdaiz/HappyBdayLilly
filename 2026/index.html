@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5eb">
+  <title>Happy Birthday, Lilly! ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext x='5' y='38' font-size='40' fill='%23a34459'%3E♥%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="notes.js" defer></script>
+  <script src="guests.js" defer></script>
+  <script src="hunt.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./"><span aria-hidden="true">♥</span> For Lilly</a>
+    <a class="archive" href="../2025/">Revisit 2025 <span aria-hidden="true">→</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="greeting">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> THE 2026 BIRTHDAY EDITION</p>
+        <h1 id="greeting">Happy 27th,<br><em>Lilly!</em></h1>
+        <p class="intro">One love letter for each of your 27 years. The guinea pigs at your birthday party are keeping them safe for you.</p>
+        <a class="button" href="#hunt">Enter the birthday garden <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-art" src="assets/party.webp" alt="Two guinea pigs at a garden birthday party with cake, flowers, and bunting">
+    </section>
+
+    <section id="hunt" class="hunt" aria-labelledby="hunt-title">
+      <div class="hunt-heading">
+        <div>
+          <h2 id="hunt-title">The birthday garden</h2>
+          <p>Walk up to a guest and say hello to collect a letter.</p>
+        </div>
+        <div class="progress">
+          <div class="progress-label"><span aria-hidden="true">♡</span> <span id="progress-text" role="status">0 of 27 found</span></div>
+          <progress id="progress" aria-label="Love notes found" max="27" value="0"></progress>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to find and open the notes.</p></noscript>
+      <div class="game">
+        <nav class="places" aria-label="Garden areas">
+          <button type="button" aria-pressed="true">Rose Walk</button>
+          <button type="button" aria-pressed="false">Picnic Lawn</button>
+          <button type="button" aria-pressed="false">Candle Court</button>
+        </nav>
+        <div class="garden" id="garden" tabindex="0" aria-label="Birthday garden map" aria-describedby="game-help">
+          <div id="guests"></div>
+          <div class="player" id="player" aria-hidden="true"><img src="assets/pig-1.webp" alt=""><span>You</span></div>
+        </div>
+        <div class="game-panel">
+          <p id="game-help">Use the arrow keys or WASD to walk and E to talk. Tap the map to walk, or tap a guest to walk over and talk.</p>
+          <div class="game-actions">
+            <span id="nearby" aria-live="polite"></span>
+            <button class="button" type="button" id="talk" disabled>Talk</button>
+          </div>
+        </div>
+      </div>
+      <details class="satchel">
+        <summary>Your letters <span id="satchel-count"></span></summary>
+        <p id="satchel-empty">Letters you collect will appear here so you can read them again.</p>
+        <ul id="satchel-list"></ul>
+      </details>
+      <aside class="final-note" id="final-note" tabindex="-1" hidden>
+        <span aria-hidden="true">♥</span>
+        <h2>You found them all, sweetheart.</h2>
+        <p>Twenty-seven years of you. I’m so lucky I get to be here for this one. Happy 27th birthday, Lilly. I love you.</p>
+      </aside>
+    </section>
+  </main>
+  <footer><span aria-hidden="true">♥</span> Happy birthday, my love.</footer>
+
+  <dialog id="note" aria-labelledby="note-title">
+    <form method="dialog"><button class="close" aria-label="Close note" autofocus>×</button></form>
+    <span class="letter-heart" aria-hidden="true">♥</span>
+    <p class="eyebrow" id="note-number"></p>
+    <h2 id="note-title" tabindex="-1"></h2>
+    <p class="letter-body" id="note-body"></p>
+    <button class="button" type="button" id="open-letter">Open the letter</button>
+    <p class="signature" id="signature" hidden>All my love ♡</p>
+  </dialog>
+</body>
+</html>

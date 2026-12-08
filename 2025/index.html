@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEART BACKGROUND CANVAS -->
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="container">
+        <!-- STEP 1: OPEN THE GIFT -->
+        <div id="step1" class="step active">
+            <h1 class="title">Happy Birthday, Lilly ❤️</h1>
+            <p class="subtitle">I have a surprise for you...</p>
+
+            <!-- Gift Button -->
+            <div id="giftWrapper">
+                <div id="giftBox" class="clickable-gift">🎁</div>
+            </div> 
+            <!-- Gift Reveal -->
+            <div id="giftReveal" class="hidden">
+                <img id="giftImage" src="images/gift.jpeg" alt="Gift Image">
+                <p id="giftLabel">Something to wrap around your neck. ❤️</p>
+                <button id="toStep2" class="btn">Next ➜</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: LOCATION & MAP -->
+        <div id="step2" class="step hidden">
+            <h1 class="title">Your Next Surprise 🎉</h1>
+            <p class="subtitle">For my sushi lover, come here to satisfy your yearn for the sea 🍣</p>
+            <p class="subtitle">MSSM Yorkville</p>
+
+            <div class="map-container">
+                <iframe
+                    id="mapCard"
+                    class="map-card-animate"
+                    width="100%"
+                    height="350"
+                    style="border:0; border-radius: 15px;"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.3498038056296!2d-79.39532122349899!3d43.67043187110265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34b0876d3063%3A0xfaacb7cd50b3a4ab!2s154%20Cumberland%20St%202nd%20floor%2C%20Toronto%2C%20ON%20M5R%201A8!5e0!3m2!1sen!2sca!4v1700000000000">
+                </iframe>
+                <div class="pin">📍</div>
+            </div>
+
+            <button id="toStep3" class="btn">Last Surprise ➜</button>
+        </div>
+
+        <!-- STEP 3: LOVE LETTER WITH FLOATING FACES -->
+        <div id="step3" class="step hidden">
+            <h1 class="title">I Love You ❤️</h1>
+
+            <!-- Floating Hearts Container -->
+            <div class="hearts-container"></div>
+
+            <!-- Floating Faces with Flower -->
+            <div class="love-container">
+                <img id="yourFace" src="images/iHead.jpg" alt="Me" class="face-image">
+                <span class="flower-emoji">🌸</span>
+                <img id="herFace" src="images/lHead.jpg" alt="You" class="face-image">
+            </div>
+
+            <!-- Love Letter Text -->
+            <p class="love-letter">
+                Dear Lilly,<br><br>
+                Today is your very special day you can call yours.
+                You are such an amazing part of my life and I feel so grateful to be a part of yours.
+            
+                <br><br>
+                I love you so much!
+                I hope I was able to make your day feel special.
+                <br><br>
+                ❤️ Love, Isaiah (Bebeh).
+                <br><br>
+                PS. Are you enjoying the melody?
+            </p>
+
+            <!-- Play Again Button -->
+            <button id="playAgain" class="btn">Play Again 🔄</button>
+        </div>
+        <audio id="sound" src="sounds/bday.m4a" controls loop></audio>
+
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
