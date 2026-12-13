@@ -89,9 +89,17 @@ progress::-webkit-progress-bar { background: #efdcd6; border-radius: 12px; }
 progress::-webkit-progress-value { background: var(--berry); border-radius: 12px; }
 progress::-moz-progress-bar { background: var(--berry); border-radius: 12px; }
 
-.final-note { margin-top: 26px; padding: 36px 18px; text-align: center; border: 1px solid var(--line); border-radius: 16px; background: #f6e5df; }
-.final-note span, footer span { color: var(--berry); }
-.final-note p { max-width: 48ch; margin: 12px auto 0; }
+.final-note {
+  max-width: 680px;
+  margin: 26px auto 0;
+  padding: clamp(22px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff8ec;
+}
+.final-note h2 { font-size: clamp(1.9rem, 5vw, 2.9rem); }
+.final-note p { margin: 18px 0 0; }
+footer span { color: var(--berry); }
 footer { padding: 20px 0 29px; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font: italic 1.13rem var(--serif); }
 
 dialog {
@@ -122,10 +130,10 @@ dialog::backdrop { background: #38222098; }
 .letter-heart { color: var(--berry); font-size: 1.9rem; }
 dialog h2 { font-size: clamp(2rem, 6vw, 2.75rem); }
 .letter-portrait {
-  width: min(100%, 315px);
+  display: block;
+  width: min(100%, 460px);
   height: auto;
   margin-top: 16px;
-  vertical-align: middle;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
