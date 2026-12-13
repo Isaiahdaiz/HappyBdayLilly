@@ -99,6 +99,20 @@ progress::-moz-progress-bar { background: var(--berry); border-radius: 12px; }
 }
 .final-note h2 { font-size: clamp(1.9rem, 5vw, 2.9rem); }
 .final-note p { margin: 18px 0 0; }
+.letter-signoff {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.letter-signoff .signature { margin: 0; }
+.letter-signoff img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
 footer span { color: var(--berry); }
 footer { padding: 20px 0 29px; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font: italic 1.13rem var(--serif); }
 
