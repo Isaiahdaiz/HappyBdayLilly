@@ -304,13 +304,20 @@ dialog h2 { font-size: clamp(2rem, 6vw, 2.75rem); }
   transform: rotate(45deg);
 }
 .guest:not(.has-letter) .guest-marker { display: none; }
-.player { left: 50%; top: 50%; pointer-events: none; z-index: 2; }
+.player {
+  left: 50%;
+  top: 50%;
+  height: 105px;
+  translate: -50% calc(-100% + 23px);
+  pointer-events: none;
+  z-index: 2;
+}
 .player span { background: var(--berry); color: #fff9f0; border-color: #fff9f0; }
 .player.faces-left img { scale: -1 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .player.walking img { animation: trot .25s ease-in-out infinite alternate; }
+  .player.walking img { animation: player-step .25s ease-in-out infinite alternate; }
 }
-@keyframes trot { to { transform: translateY(-4px) rotate(3deg); } }
+@keyframes player-step { to { transform: translateY(-4px) rotate(3deg); } }
 .game-panel {
   display: flex;
   align-items: center;
