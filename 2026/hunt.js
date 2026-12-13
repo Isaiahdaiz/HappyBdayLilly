@@ -1,7 +1,10 @@
 const garden = document.querySelector("#garden");
 const player = document.querySelector("#player");
 const guestLayer = document.querySelector("#guests");
-const places = [...document.querySelectorAll(".places button")];
+const world = document.querySelector("#world");
+const locationLayer = document.querySelector("#locations");
+const mapGuide = document.querySelector("#map-guide");
+const currentPlace = document.querySelector("#current-place");
 const talk = document.querySelector("#talk");
 const nearby = document.querySelector("#nearby");
 const dialog = document.querySelector("#note");
@@ -11,12 +14,16 @@ const progressText = document.querySelector("#progress-text");
 const finalNote = document.querySelector("#final-note");
 const satchelList = document.querySelector("#satchel-list");
 const storageKey = "lilly-birthday-2026-notes";
-const guestsPerArea = 9;
-const positions = [
-  [17, 25], [48, 20], [81, 26],
-  [26, 46], [56, 42], [83, 50],
-  [15, 69], [44, 65], [74, 72]
-];
+const cellWidth = 760;
+const cellHeight = 510;
+const columns = 4;
+const rows = 2;
+const mapWidth = cellWidth * columns;
+const mapHeight = cellHeight * rows;
+const guestSpots = [[215, 280], [535, 275], [360, 360], [575, 390]];
+world.style.width = `${mapWidth}px`;
+world.style.height = `${mapHeight}px`;
+mapGuide.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
 const directions = {
   arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
   arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0]
@@ -33,9 +40,10 @@ try {
   // The game still works without access to browser storage.
 }
 
-let area = 0;
-let position = { x: 50, y: 88 };
-let guests = [];
+const position = { x: 365, y: 340 };
+const camera = { x: 0, y: 0 };
+const guests = [];
+const districtMarkers = [];
 let nearest = null;
 let destination = null;
 let currentLetter = null;
@@ -46,15 +54,36 @@ let frame = null;
 const keys = new Set();
 
 function place(element, x, y) {
-  element.style.left = `${x}%`;
-  element.style.top = `${y}%`;
+  element.style.left = `${x}px`;
+  element.style.top = `${y}px`;
+}
+
+function renderMap() {
+  const width = garden.clientWidth;
+  const height = garden.clientHeight;
+  camera.x = position.x - width / 2;
+  camera.y = position.y - height / 2;
+  world.style.transform = `translate(${-camera.x}px, ${-camera.y}px)`;
+  const district = districtMarkers.find(({ location }) =>
+    location.column === Math.floor(position.x / cellWidth) &&
+    location.row === Math.floor(position.y / cellHeight));
+  if (district && currentPlace.textContent !== district.location.name) {
+    currentPlace.textContent = district.location.name;
+  }
+  districtMarkers.forEach(marker => {
+    if (marker === district) marker.button.setAttribute("aria-current", "location");
+    else marker.button.removeAttribute("aria-current");
+  });
+  guests.forEach(({ x, y, button }) => {
+    const visible = x >= camera.x + 35 && x <= camera.x + width - 35 &&
+      y >= camera.y + 48 && y <= camera.y + height - 30;
+    button.tabIndex = visible ? 0 : -1;
+    button.setAttribute("aria-hidden", String(!visible));
+  });
 }
 
 function distance(point) {
-  return Math.hypot(
-    (point.x - position.x) * garden.clientWidth / 100,
-    (point.y - position.y) * garden.clientHeight / 100
-  );
+  return Math.hypot(point.x - position.x, point.y - position.y);
 }
 
 function updateProximity() {
@@ -86,6 +115,9 @@ function updateProgress() {
     item.append(button);
     satchelList.append(item);
   });
+  districtMarkers.forEach(({ guests: residents, count }) => {
+    count.textContent = `${residents.filter(guest => found.has(guest.index)).length}/${residents.length}`;
+  });
   guests.forEach(guest => {
     const collected = found.has(guest.index);
     guest.button.classList.toggle("has-letter", !collected);
@@ -102,26 +134,52 @@ function stopWalking() {
   player.classList.remove("walking");
 }
 
-function loadArea(nextArea) {
-  stopWalking();
-  area = nextArea;
-  position = { x: 50, y: 88 };
-  place(player, position.x, position.y);
-  garden.dataset.area = area;
-  places.forEach((button, index) => button.setAttribute("aria-pressed", index === area));
-  guestLayer.replaceChildren();
-  guests = positions.map(([x, y], slot) => {
-    const index = area * guestsPerArea + slot;
-    const guest = { index, x, y, button: document.createElement("button") };
-    const [name] = guestLines[index];
-    guest.button.type = "button";
-    guest.button.className = "guest";
-    guest.button.innerHTML = `<span class="guest-marker" aria-hidden="true"></span><img src="assets/pig-${(index + 1) % 6 + 1}.webp" alt=""><span class="guest-name">${name}</span>`;
-    place(guest.button, x, y);
-    guest.button.addEventListener("click", () => walkTo(guest));
-    guestLayer.append(guest.button);
-    return guest;
-  });
+function buildMap() {
+  for (const location of locations) {
+    const x = location.column * cellWidth;
+    const y = location.row * cellHeight;
+    const tile = document.createElement("div");
+    tile.className = "location";
+    tile.style.width = `${cellWidth}px`;
+    tile.style.height = `${cellHeight}px`;
+    tile.innerHTML = `<img src="assets/${location.art}.webp" alt=""><span>${location.name}</span>`;
+    place(tile, x, y);
+    locationLayer.append(tile);
+
+    const item = document.createElement("li");
+    item.style.gridColumn = location.column + 1;
+    item.style.gridRow = location.row + 1;
+    const button = document.createElement("button");
+    button.type = "button";
+    const count = document.createElement("small");
+    button.append(location.name, count);
+    button.addEventListener("click", () => {
+      mapGuide.closest("details").open = false;
+      garden.focus({ preventScroll: true });
+      walkTo({ x: x + 365, y: y + 340 });
+    });
+    item.append(button);
+    mapGuide.append(item);
+
+    const residents = guestSpots.slice(0, location.count).map(([guestX, guestY]) => {
+      const index = guests.length;
+      const guest = { index, x: x + guestX, y: y + guestY, button: document.createElement("button") };
+      const [name] = guestLines[index];
+      guest.button.type = "button";
+      guest.button.className = "guest";
+      guest.button.innerHTML = `<span class="guest-marker" aria-hidden="true"></span><img src="assets/pig-${(index + 1) % 6 + 1}.webp" alt=""><span class="guest-name">${name}</span>`;
+      place(guest.button, guest.x, guest.y);
+      guest.button.addEventListener("click", () => {
+        garden.focus({ preventScroll: true });
+        walkTo(guest);
+      });
+      guestLayer.append(guest.button);
+      guests.push(guest);
+      return guest;
+    });
+    districtMarkers.push({ location, button, count, guests: residents });
+  }
+  renderMap();
   updateProximity();
   updateProgress();
 }
@@ -140,8 +198,6 @@ function walk(time) {
   frame = null;
   const elapsed = previousTime === null ? 16 : Math.min(35, time - previousTime);
   previousTime = time;
-  const width = garden.clientWidth / 100;
-  const height = garden.clientHeight / 100;
   let dx = 0;
   let dy = 0;
   for (const key of keys) {
@@ -149,22 +205,22 @@ function walk(time) {
     dy += directions[key][1];
   }
   if (destination) {
-    dx = (destination.x - position.x) * width;
-    dy = (destination.y - position.y) * height;
+    dx = destination.x - position.x;
+    dy = destination.y - position.y;
     if (Math.hypot(dx, dy) <= (destination.button ? 29 : 4)) {
       const arrived = destination;
       stopWalking();
-      if (arrived.button) greet(arrived, arrived.button);
+      if (arrived.button) greet(arrived, garden);
       return;
     }
   }
   const length = Math.hypot(dx, dy);
   if (length) {
-    const step = Math.min(elapsed * 0.22, destination ? length : Infinity);
-    position.x = Math.max(4, Math.min(96, position.x + dx / length * step / width));
-    position.y = Math.max(10, Math.min(90, position.y + dy / length * step / height));
+    const step = Math.min(elapsed * 0.31, destination ? length : Infinity);
+    position.x = Math.max(24, Math.min(mapWidth - 24, position.x + dx / length * step));
+    position.y = Math.max(24, Math.min(mapHeight - 24, position.y + dy / length * step));
     if (dx) player.classList.toggle("faces-left", dx < 0);
-    place(player, position.x, position.y);
+    renderMap();
     updateProximity();
   }
   player.classList.toggle("walking", length > 0);
@@ -183,12 +239,14 @@ function greet(guest, trigger) {
   const [name, greeting] = guestLines[guest.index];
   document.querySelector("#note-number").textContent = "YOUR BIRTHDAY GUEST";
   document.querySelector("#note-title").textContent = name;
-  document.querySelector("#note-body").textContent = greeting;
+  const collected = found.has(guest.index);
+  document.querySelector("#note-body").textContent = collected
+    ? "Happy birthday again, Lilly! My letter is tucked away under Your letters."
+    : greeting;
   document.querySelector("#signature").hidden = true;
-  openLetter.hidden = false;
-  openLetter.textContent = found.has(guest.index) ? "Read the letter again" : "Open the letter";
+  openLetter.hidden = collected;
   openDialog(guest.index, trigger);
-  openLetter.focus();
+  if (!openLetter.hidden) openLetter.focus();
 }
 
 function renderLetter(index) {
@@ -236,8 +294,8 @@ garden.addEventListener("click", event => {
   const bounds = garden.getBoundingClientRect();
   garden.focus({ preventScroll: true });
   walkTo({
-    x: Math.max(4, Math.min(96, (event.clientX - bounds.left) / bounds.width * 100)),
-    y: Math.max(10, Math.min(90, (event.clientY - bounds.top) / bounds.height * 100))
+    x: Math.max(24, Math.min(mapWidth - 24, event.clientX - bounds.left - garden.clientLeft + camera.x)),
+    y: Math.max(24, Math.min(mapHeight - 24, event.clientY - bounds.top - garden.clientTop + camera.y))
   });
 });
 
@@ -256,18 +314,14 @@ garden.addEventListener("keydown", event => {
 
 window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
 window.addEventListener("blur", stopWalking);
-window.addEventListener("resize", updateProximity);
+window.addEventListener("resize", renderMap);
 talk.addEventListener("click", () => {
   if (nearest) greet(nearest, garden);
 });
-places.forEach((button, index) => button.addEventListener("click", () => {
-  if (area !== index) loadArea(index);
-  garden.focus({ preventScroll: true });
-}));
 document.querySelector(".hero .button").addEventListener("click", event => {
   event.preventDefault();
   document.querySelector("#hunt").scrollIntoView();
   garden.focus({ preventScroll: true });
 });
 
-loadArea(0);
+buildMap();

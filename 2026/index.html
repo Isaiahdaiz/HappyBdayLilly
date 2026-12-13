@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="notes.js" defer></script>
   <script src="guests.js" defer></script>
+  <script src="locations.js" defer></script>
   <script src="hunt.js" defer></script>
 </head>
 <body>
@@ -25,7 +26,7 @@
         <p class="eyebrow"><span aria-hidden="true">✦</span> THE 2026 BIRTHDAY EDITION</p>
         <h1 id="greeting">Happy 27th,<br><em>Lilly!</em></h1>
         <p class="intro">One love letter for each of your 27 years. The guinea pigs at your birthday party are keeping them safe for you.</p>
-        <a class="button" href="#hunt">Enter the birthday garden <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#hunt">Start the birthday adventure <span aria-hidden="true">↓</span></a>
       </div>
       <img class="hero-art" src="assets/party.webp" alt="Two guinea pigs at a garden birthday party with cake, flowers, and bunting">
     </section>
@@ -33,7 +34,7 @@
     <section id="hunt" class="hunt" aria-labelledby="hunt-title">
       <div class="hunt-heading">
         <div>
-          <h2 id="hunt-title">The birthday garden</h2>
+          <h2 id="hunt-title">The birthday map</h2>
           <p>Walk up to a guest and say hello to collect a letter.</p>
         </div>
         <div class="progress">
@@ -43,17 +44,22 @@
       </div>
       <noscript><p>Enable JavaScript to find and open the notes.</p></noscript>
       <div class="game">
-        <nav class="places" aria-label="Garden areas">
-          <button type="button" aria-pressed="true">Rose Walk</button>
-          <button type="button" aria-pressed="false">Picnic Lawn</button>
-          <button type="button" aria-pressed="false">Candle Court</button>
-        </nav>
-        <div class="garden" id="garden" tabindex="0" aria-label="Birthday garden map" aria-describedby="game-help">
-          <div id="guests"></div>
+        <div class="map-header">
+          <span id="current-place" aria-live="polite">Apartment unit</span>
+          <details class="map-guide">
+            <summary>Map guide</summary>
+            <ol id="map-guide" aria-label="Locations and letters collected"></ol>
+          </details>
+        </div>
+        <div class="garden" id="garden" tabindex="0" aria-label="Birthday adventure map" aria-describedby="game-help">
+          <div id="world">
+            <div id="locations"></div>
+            <div id="guests"></div>
+          </div>
           <div class="player" id="player" aria-hidden="true"><img src="assets/pig-1.webp" alt=""><span>You</span></div>
         </div>
         <div class="game-panel">
-          <p id="game-help">Use the arrow keys or WASD to walk and E to talk. Tap the map to walk, or tap a guest to walk over and talk.</p>
+          <p id="game-help">Use arrows or WASD to walk and E to talk. On touch, tap the ground to walk, or tap a guest to walk over and talk.</p>
           <div class="game-actions">
             <span id="nearby" aria-live="polite"></span>
             <button class="button" type="button" id="talk" disabled>Talk</button>
