@@ -121,6 +121,14 @@ dialog::backdrop { background: #38222098; }
 }
 .letter-heart { color: var(--berry); font-size: 1.9rem; }
 dialog h2 { font-size: clamp(2rem, 6vw, 2.75rem); }
+.letter-portrait {
+  width: min(100%, 315px);
+  height: auto;
+  margin-top: 16px;
+  vertical-align: middle;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
 .letter-body { margin: 20px 0; color: var(--muted); }
 .signature { margin-bottom: 0; color: var(--berry); font: italic 1.18rem var(--serif); }
 

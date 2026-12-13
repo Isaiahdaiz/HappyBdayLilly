@@ -9,6 +9,7 @@ const talk = document.querySelector("#talk");
 const nearby = document.querySelector("#nearby");
 const dialog = document.querySelector("#note");
 const openLetter = document.querySelector("#open-letter");
+const finalLetterPortrait = document.querySelector("#final-letter-portrait");
 const progress = document.querySelector("#progress");
 const progressText = document.querySelector("#progress-text");
 const finalNote = document.querySelector("#final-note");
@@ -245,6 +246,7 @@ function greet(guest, trigger) {
     : greeting;
   document.querySelector("#signature").hidden = true;
   openLetter.hidden = collected;
+  finalLetterPortrait.hidden = true;
   openDialog(guest.index, trigger);
   if (!openLetter.hidden) openLetter.focus();
 }
@@ -256,6 +258,7 @@ function renderLetter(index) {
   document.querySelector("#note-body").textContent = body;
   document.querySelector("#signature").hidden = false;
   openLetter.hidden = true;
+  finalLetterPortrait.hidden = index !== notes.length - 1;
 }
 
 function showLetter(index, trigger) {
